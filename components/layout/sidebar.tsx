@@ -2,6 +2,7 @@
 
 import { navigationItems } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/store/auth.store";
 import { useUiStore } from "@/store/ui.store";
 import { ChefHat, X } from "lucide-react";
 import Link from "next/link";
@@ -11,6 +12,9 @@ import { Button } from "@/components/ui/button";
 export function Sidebar() {
   const pathname = usePathname();
   const { sidebarOpen, setSidebarOpen } = useUiStore();
+  const user = useAuthStore((state) => state.user);
+  const role = user?.role;
+  const visibleItems = role ? navigationItems.filter((item) => item.roles.includes(role)) : [];
 
   return (
     <>
@@ -42,7 +46,7 @@ export function Sidebar() {
           </Button>
         </div>
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-          {navigationItems.map((item) => {
+          {visibleItems.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
             return (
@@ -61,12 +65,6 @@ export function Sidebar() {
             );
           })}
         </nav>
-        <div className="border-t border-border p-4">
-          <div className="rounded-lg bg-muted p-3 text-xs text-foreground/70">
-            <div className="font-semibold text-foreground">Mock mode active</div>
-            Services are simulated and ready for backend contracts.
-          </div>
-        </div>
       </aside>
     </>
   );

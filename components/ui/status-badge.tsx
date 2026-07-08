@@ -9,13 +9,16 @@ const toneMap = {
 
 export function StatusBadge({
   children,
-  tone = "neutral"
+  tone = "neutral",
+  icon
 }: {
   children: React.ReactNode;
   tone?: keyof typeof toneMap;
+  icon?: React.ReactNode;
 }) {
   return (
-    <span className={cn("inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1", toneMap[tone])}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1", toneMap[tone])}>
+      {icon}
       {children}
     </span>
   );

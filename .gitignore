@@ -3,3 +3,4 @@ package-lock.json
 dist
 .next
 .env
+.env.local
